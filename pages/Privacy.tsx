@@ -1,8 +1,10 @@
 import React from 'react';
+import { useSeo } from '../lib/seo';
 import { motion } from 'framer-motion';
 import { Shield, ArrowLeft } from 'lucide-react';
 
 const Privacy: React.FC = () => {
+  useSeo({ title: 'Política de privacidad | AgroMayen', description: 'Política de privacidad de Agroquímicos Mayen S.L.: qué datos recopilamos, para qué los usamos y cómo ejercer tus derechos.', path: '/privacidad' });
   return (
     <div className="min-h-screen bg-paper">
       <div className="max-w-3xl mx-auto px-6 py-16 lg:py-24">

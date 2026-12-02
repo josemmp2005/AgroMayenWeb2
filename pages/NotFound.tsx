@@ -1,10 +1,12 @@
 import React from 'react';
+import { useSeo } from '../lib/seo';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 const NotFound: React.FC = () => {
+  useSeo({ title: 'Página no encontrada | AgroMayen', description: 'La página que buscas no existe o ha sido movida.', path: '/404', noindex: true });
   return (
     <div className="min-h-screen flex flex-col bg-paper">
       <Header />

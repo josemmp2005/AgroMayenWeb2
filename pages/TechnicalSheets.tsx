@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { useSeo } from '../lib/seo';
 import { FileText, ArrowLeft, ArrowUpRight, Search, AlertCircle, RotateCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
@@ -13,6 +14,7 @@ interface Sheet {
 }
 
 const TechnicalSheets: React.FC = () => {
+  useSeo({ title: 'Fichas de seguridad de productos fitosanitarios | AgroMayen', description: 'Consulta y descarga las fichas de seguridad y documentación técnica de los productos fitosanitarios que distribuye AgroMayen en Palma del Río.', path: '/fichas-seguridad' });
     const [sheets, setSheets] = useState<Sheet[]>([]);
     const [searchTerm, setSearchTerm] = useState('');
     const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');

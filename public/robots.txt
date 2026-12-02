@@ -1,2 +1,40 @@
+# robots.txt · https://agromayen.com
+
 User-agent: *
 Allow: /
+# Funciones internas del servidor
+Disallow: /.netlify/
+# Versiones antiguas en HTML de las páginas legales (duplican /privacidad, /cookies y /aviso-legal)
+Disallow: /privacy.html
+Disallow: /cookies.html
+Disallow: /legal-notice.html
+
+# Asistentes de IA y buscadores generativos: acceso permitido (resumen en /llms.txt)
+User-agent: GPTBot
+Allow: /
+Disallow: /.netlify/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /.netlify/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /.netlify/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /.netlify/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /.netlify/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /.netlify/
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://agromayen.com/sitemap.xml

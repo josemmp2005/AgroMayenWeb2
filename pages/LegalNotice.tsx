@@ -1,8 +1,10 @@
 import React from 'react';
+import { useSeo } from '../lib/seo';
 import { motion } from 'framer-motion';
 import { Scale, ArrowLeft } from 'lucide-react';
 
 const LegalNotice: React.FC = () => {
+  useSeo({ title: 'Aviso legal | AgroMayen', description: 'Aviso legal y condiciones de uso del sitio web de Agroquímicos Mayen S.L.', path: '/aviso-legal' });
   return (
     <div className="min-h-screen bg-paper">
       <div className="max-w-3xl mx-auto px-6 py-16 lg:py-24">

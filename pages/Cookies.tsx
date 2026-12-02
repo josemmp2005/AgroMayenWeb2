@@ -1,8 +1,10 @@
 import React from 'react';
+import { useSeo } from '../lib/seo';
 import { motion } from 'framer-motion';
 import { Cookie, ArrowLeft } from 'lucide-react';
 
 const Cookies: React.FC = () => {
+  useSeo({ title: 'Política de cookies | AgroMayen', description: 'Información sobre las cookies que utiliza el sitio web de Agroquímicos Mayen S.L. y cómo gestionarlas.', path: '/cookies' });
   return (
     <div className="min-h-screen bg-paper">
       <div className="max-w-3xl mx-auto px-6 py-16 lg:py-24">
