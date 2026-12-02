@@ -1,57 +1,50 @@
 import React, { useState, useEffect } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useInView, useReducedMotion } from 'framer-motion';
 
 interface StatProps {
   value: number;
   suffix: string;
   label: string;
-  delay: number;
 }
 
-const StatItem: React.FC<StatProps> = ({ value, suffix, label, delay }) => {
+const StatItem: React.FC<StatProps> = ({ value, suffix, label }) => {
   const [count, setCount] = useState(0);
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (isInView) {
-      let start = 0;
-      const end = value;
-      const duration = 1500;
-      let startTime: number | null = null;
-
-      const animate = (currentTime: number) => {
-        if (!startTime) startTime = currentTime;
-        const progress = Math.min((currentTime - startTime) / duration, 1);
-        
-        // easeOutQuart
-        const easeProgress = 1 - Math.pow(1 - progress, 4);
-        setCount(Math.floor(easeProgress * end));
-
-        if (progress < 1) {
-          requestAnimationFrame(animate);
-        }
-      };
-
-      requestAnimationFrame(animate);
+    if (!isInView) return;
+    if (reduce) {
+      setCount(value);
+      return;
     }
-  }, [isInView, value]);
+    const duration = 1500;
+    let startTime: number | null = null;
+    let frame = 0;
+
+    const animate = (currentTime: number) => {
+      if (!startTime) startTime = currentTime;
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      // easeOutQuart
+      const easeProgress = 1 - Math.pow(1 - progress, 4);
+      setCount(Math.floor(easeProgress * value));
+      if (progress < 1) frame = requestAnimationFrame(animate);
+    };
+
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [isInView, value, reduce]);
 
   return (
-    <motion.div
-      ref={ref}
-      className="text-center px-4 md:border-r last:border-r-0 border-stone-200"
-      initial={{ opacity: 0, y: 10 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-      transition={{ duration: 0.5, delay }}
-    >
-      <div className="text-5xl lg:text-6xl font-bold text-brand-dark font-outfit mb-3 tracking-tight">
+    <div ref={ref} className="py-8 lg:py-10 px-5 lg:px-6 [&:nth-child(odd)]:pl-0 lg:[&:nth-child(odd)]:pl-6 lg:first:!pl-0 border-line [&:nth-child(n+3)]:border-t lg:[&:nth-child(n+3)]:border-t-0 [&:nth-child(2n)]:border-l lg:border-l lg:first:border-l-0">
+      <div className="font-display font-bold text-4xl lg:text-5xl text-ink tabular leading-none">
         {count}{suffix}
       </div>
-      <div className="text-warm-gray text-xs font-bold uppercase tracking-widest max-w-[200px] mx-auto leading-relaxed">
+      <div className="mt-3 text-[15px] text-warm-gray leading-snug">
         {label}
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -64,11 +57,11 @@ const Stats: React.FC = () => {
   ];
 
   return (
-    <section className="bg-cream py-16 border-b border-stone-200/50">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-12 lg:gap-y-0">
+    <section className="bg-white border-b border-line" aria-label="AgroMayen en cifras">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, i) => (
-            <StatItem key={i} {...stat} delay={i * 0.08} />
+            <StatItem key={i} {...stat} />
           ))}
         </div>
       </div>

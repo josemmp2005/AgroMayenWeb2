@@ -1,51 +1,44 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
-const Loader: React.FC = () => {
+const ease = [0.16, 1, 0.3, 1] as const;
+
+const Loader: React.FC<{ label?: string }> = ({ label = 'Cargando AgroMayen' }) => {
+  const reduce = useReducedMotion();
+
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#3a4a16]"
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.4 }}
+      className="fixed inset-0 z-[100] bg-ink flex items-center justify-center"
+      // Al salir, la capa se recoge hacia arriba y descubre la página
+      exit={reduce ? { opacity: 0 } : { clipPath: 'inset(0 0 100% 0)' }}
+      initial={{ clipPath: 'inset(0 0 0% 0)' }}
+      transition={{ duration: 0.7, ease }}
+      role="status"
+      aria-label={label}
     >
-      <div className="relative flex flex-col items-center max-w-xs w-full px-8">
-        {/* Logo */}
-        <motion.img
-          src="/imgs/agro_logo.webp"
-          alt="AgroMayen Logo"
-          className="w-24 h-24 object-contain mb-6"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-        />
-
-        {/* Brand Name */}
-        <motion.h1
-          className="font-comfortaa text-3xl font-bold text-white tracking-wide"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.4 }}
+      <div className="flex flex-col items-center">
+        <motion.div
+          className="flex items-center gap-3"
+          initial={reduce ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease }}
         >
-          AgroMayen
-        </motion.h1>
+          <img
+            src="/imgs/agro_logo.webp"
+            alt=""
+            className="w-12 h-12 object-contain"
+          />
+          <span className="font-comfortaa font-bold text-3xl text-white">
+            AgroMayen
+          </span>
+        </motion.div>
 
-        {/* Subtitle */}
-        <motion.p
-          className="font-outfit text-brand-lime/80 text-[11px] uppercase tracking-[0.25em] mt-1.5 font-bold"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.4 }}
-        >
-          Soluciones Fitosanitarias
-        </motion.p>
-
-        {/* Thin Elegant Progress Bar */}
-        <div className="w-32 h-[2px] bg-white/10 rounded-full mt-8 overflow-hidden">
+        <div className="mt-7 w-44 h-px bg-white/15 overflow-hidden">
           <motion.div
-            className="h-full bg-brand-lime"
-            initial={{ width: "0%" }}
-            animate={{ width: "100%" }}
-            transition={{ delay: 0.4, duration: 1.2, ease: "easeInOut" }}
+            className="h-full bg-brand-lime origin-left"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ delay: 0.2, duration: 1.4, ease }}
           />
         </div>
       </div>

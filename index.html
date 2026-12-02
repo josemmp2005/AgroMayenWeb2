@@ -4,14 +4,15 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/webp" href="/imgs/agro_logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AgroMayen — Soluciones Fitosanitarias</title>
+    <title>AgroMayen · Soluciones Fitosanitarias</title>
     <meta name="description" content="Expertos en soluciones fitosanitarias para la agricultura moderna. Asesoramiento, productos y servicio de calidad." />
-    
+    <meta name="theme-color" content="#1f2a0b" />
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Comfortaa:wght@700&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..500&display=swap" rel="stylesheet">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -19,17 +20,26 @@
         theme: {
           extend: {
             colors: {
+              'ink': '#1f2a0b',
               'brand-dark': '#4b5d1c',
               'brand-lime': '#a5ef00',
               'brand-forest': '#3a4a16',
-              'brand-leaf': '#7cb518',
-              'cream': '#f8f7f2',
-              'warm-gray': '#6b6b60'
+              'brand-leaf': '#5f8a12',
+              'paper': '#f2f4ee',
+              'cream': '#f2f4ee',
+              'line': '#d9ddd0',
+              'warm-gray': '#555c4a',
+              'sage': '#d6e0bd'
             },
             fontFamily: {
-              outfit: ['Outfit', 'sans-serif'],
-              dm: ['DM Sans', 'sans-serif'],
+              display: ['Archivo', 'sans-serif'],
+              sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
+              outfit: ['Archivo', 'sans-serif'],
+              dm: ['"Hanken Grotesk"', 'sans-serif'],
               comfortaa: ['Comfortaa', 'cursive'],
+            },
+            transitionTimingFunction: {
+              'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)'
             }
           }
         }
@@ -38,56 +48,51 @@
 
     <style>
       body {
-        font-family: 'DM Sans', sans-serif;
-        background-color: #f8f7f2;
-        color: #4b5d1c;
+        font-family: 'Hanken Grotesk', system-ui, sans-serif;
+        background-color: #ffffff;
+        color: #1f2a0b;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
-      h1, h2, h3, h4, h5, h6 {
-        font-family: 'Outfit', sans-serif;
+      h1, h2, h3, h4, h5, h6, .font-display {
+        font-family: 'Archivo', sans-serif;
+        font-stretch: 85%;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
       }
+      p, dd, li { text-wrap: pretty; }
       .font-comfortaa {
         font-family: 'Comfortaa', cursive;
       }
-      
-      /* Premium Container Styles */
-      .card-light {
-        background-color: #ffffff;
-        border: 1px solid #e5e5e0;
-        box-shadow: 0 4px 20px -2px rgba(75, 93, 28, 0.05);
-      }
-      .card-dark {
-        background-color: #3a4a16;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-      
-      /* Subtle text utilities */
-      .gradient-text {
-        background: linear-gradient(135deg, #7cb518, #4b5d1c);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        color: transparent;
+      .tabular { font-variant-numeric: tabular-nums; }
+
+      a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+
+      /* Focus */
+      :focus-visible {
+        outline: 2px solid #5f8a12;
+        outline-offset: 3px;
+        border-radius: 4px;
       }
 
       /* Scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #f8f7f2; 
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #4b5d1c; 
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #3a4a16; 
-      }
+      html { scrollbar-color: #3a4a16 #f2f4ee; }
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: #f2f4ee; }
+      ::-webkit-scrollbar-thumb { background: #3a4a16; border: 2px solid #f2f4ee; border-radius: 6px; }
+      ::-webkit-scrollbar-thumb:hover { background: #1f2a0b; }
 
-      /* Selection */
-      ::selection {
-        background-color: #a5ef00;
-        color: #4b5d1c;
+      /* Selection & caret */
+      ::selection { background-color: #a5ef00; color: #1f2a0b; }
+      input, textarea { caret-color: #4b5d1c; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
       }
     </style>
   </head>
