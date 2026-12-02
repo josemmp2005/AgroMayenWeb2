@@ -11,7 +11,9 @@ export default defineConfig(({ mode }) => {
       host: '0.0.0.0',
       proxy: {
         '/.netlify/functions': {
-          target: 'http://127.0.0.1:8888',
+          // Por defecto netlify dev (8888). Si ese puerto está ocupado, lanza
+          // `netlify functions:serve --port 9999` y define FUNCTIONS_URL=http://127.0.0.1:9999
+          target: env.FUNCTIONS_URL || 'http://127.0.0.1:8888',
           changeOrigin: true,
         },
       },

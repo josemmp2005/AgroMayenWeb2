@@ -1,0 +1,26 @@
+# AgroMayen (Agroquímicos Mayen S.L.)
+
+> Empresa de Palma del Río (Córdoba, España) especializada en soluciones fitosanitarias: venta de productos fitosanitarios, asesoramiento técnico personalizado en campo, gestión integrada de plagas y nutrición vegetal. Más de 15 años al servicio del agricultor, con especial experiencia en el cultivo de cítricos.
+
+## Datos de contacto
+
+- Razón social: Agroquímicos Mayen S.L.
+- Dirección: Pol. Garrotal C/ F-Mandarina Nº 3-A, 14700 Palma del Río, Córdoba (España)
+- Teléfono: +34 673 26 39 90
+- Email: info.agromayen@gmail.com
+- Web: https://agromayen.com/
+
+## Servicios
+
+- Asesoramiento técnico personalizado: ingenieros agrónomos visitan la explotación, evalúan las necesidades de los cultivos y recomiendan estrategias de protección.
+- Venta de productos fitosanitarios: catálogo de marcas líderes con insecticidas, fungicidas, herbicidas y nutrientes.
+- Gestión integrada de plagas (GIP): programas que combinan métodos biológicos, biotecnológicos y químicos para reducir el impacto ambiental.
+- Nutrición vegetal avanzada: soluciones nutricionales a medida, bioestimulantes y abonos foliares.
+
+## Páginas
+
+- [Inicio](https://agromayen.com/): servicios, trayectoria y contacto.
+- [Fichas de seguridad](https://agromayen.com/fichas-seguridad): fichas de seguridad y documentación técnica de los productos, con buscador.
+- [Aviso legal](https://agromayen.com/aviso-legal)
+- [Política de privacidad](https://agromayen.com/privacidad)
+- [Política de cookies](https://agromayen.com/cookies)

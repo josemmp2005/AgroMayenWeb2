@@ -1,8 +1,10 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FileText, ArrowLeft, ExternalLink, Loader2, Search } from 'lucide-react';
+import { useSeo } from '../lib/seo';
+import { FileText, ArrowLeft, ArrowUpRight, Search, AlertCircle, RotateCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
+import Loader from '../components/Loader';
 
 interface Sheet {
     id: string;
@@ -12,10 +14,12 @@ interface Sheet {
 }
 
 const TechnicalSheets: React.FC = () => {
+  useSeo({ title: 'Fichas de seguridad de productos fitosanitarios | AgroMayen', description: 'Consulta y descarga las fichas de seguridad y documentación técnica de los productos fitosanitarios que distribuye AgroMayen en Palma del Río.', path: '/fichas-seguridad' });
     const [sheets, setSheets] = useState<Sheet[]>([]);
     const [searchTerm, setSearchTerm] = useState('');
     const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
+    const [loadError, setLoadError] = useState(false);
 
     const filteredSheets = useMemo(() => {
         const query = debouncedSearchTerm.trim().toLowerCase();
@@ -42,6 +46,7 @@ const TechnicalSheets: React.FC = () => {
 
     const fetchSheets = async () => {
         setIsLoading(true);
+        setLoadError(false);
         try {
             const isLocalHost = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
             const endpoints = isLocalHost
@@ -71,117 +76,134 @@ const TechnicalSheets: React.FC = () => {
             }
 
             console.error('Failed to load sheets from all endpoints:', lastError);
+            setLoadError(true);
         } catch (error) {
             console.error('Error fetching sheets:', error);
+            setLoadError(true);
         } finally {
             setIsLoading(false);
         }
     };
 
     return (
-        <div className="min-h-screen bg-[#f8f7f2]">
-            <div className="container mx-auto px-6 py-12">
-                {/* Header Navigation */}
-                <div className="flex justify-between items-center mb-12">
-                    <Link
-                        to="/"
-                        className="inline-flex items-center gap-2 text-slate-600 hover:text-brand-dark transition-colors font-semibold"
-                    >
-                        <ArrowLeft size={18} />
-                        Volver al inicio
-                    </Link>
-                </div>
+        <div className="min-h-screen bg-paper">
+            <div className="max-w-5xl mx-auto px-6 py-12 lg:py-16">
+                <Link
+                    to="/"
+                    className="inline-flex items-center gap-2 text-warm-gray hover:text-ink font-medium transition-colors"
+                >
+                    <ArrowLeft size={18} />
+                    Volver al inicio
+                </Link>
 
-                {/* Page Title */}
-                <div className="text-center mb-10">
-                    <motion.h1
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="text-4xl md:text-5xl font-bold text-brand-dark font-outfit mb-4 tracking-tight"
-                    >
-                        Fichas de Seguridad
-                    </motion.h1>
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.1 }}
-                        className="text-warm-gray text-base max-w-2xl mx-auto font-dm"
-                    >
-                        Consulta y descarga toda la documentación técnica de nuestros productos.
-                        Actualizado de forma oficial para cumplir con la normativa vigente.
-                    </motion.p>
-                </div>
-
-                {/* Search Bar */}
-                <div className="max-w-md mx-auto mb-12 relative">
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Search className="h-5 w-5 text-slate-400" />
+                <div className="mt-12 mb-10 grid gap-8 md:grid-cols-[1fr_20rem] md:items-end">
+                    <div>
+                        <h1 className="font-display font-bold text-4xl md:text-[3.25rem] leading-[1.02] text-ink mb-4">
+                            Fichas de Seguridad
+                        </h1>
+                        <p className="text-lg text-warm-gray leading-relaxed max-w-[58ch]">
+                            Consulta y descarga toda la documentación técnica de nuestros productos.
+                            Actualizado de forma oficial para cumplir con la normativa vigente.
+                        </p>
                     </div>
-                    <input
-                        type="text"
-                        className="block w-full pl-10 pr-3 py-3 border border-stone-200 rounded-xl leading-5 bg-white placeholder-slate-400 focus:outline-none focus:placeholder-slate-300 focus:ring-1 focus:ring-brand-dark focus:border-brand-dark transition-all sm:text-sm shadow-sm text-brand-dark font-medium"
-                        placeholder="Buscar producto..."
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                    />
+
+                    <div className="relative">
+                        <label htmlFor="sheet-search" className="sr-only">Buscar producto</label>
+                        <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-warm-gray" aria-hidden="true" />
+                        <input
+                            id="sheet-search"
+                            type="search"
+                            className="block w-full pl-11 pr-4 py-3.5 rounded-md border border-line bg-white text-ink placeholder:text-warm-gray focus:outline-none focus:border-brand-dark focus:ring-2 focus:ring-brand-lime/60 transition"
+                            placeholder="Buscar producto..."
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                        />
+                    </div>
                 </div>
 
-                {/* Loading State */}
-                {isLoading && (
-                    <div className="flex justify-center py-20">
-                        <Loader2 className="w-8 h-8 animate-spin text-brand-dark" />
+                <AnimatePresence>
+                    {isLoading && <Loader key="sheets-loader" label="Cargando fichas de seguridad" />}
+                </AnimatePresence>
+
+                {!isLoading && !loadError && filteredSheets.length > 0 && (
+                    <>
+                        <p className="text-sm text-warm-gray mb-3 tabular" aria-live="polite">
+                            {filteredSheets.length} {filteredSheets.length === 1 ? 'ficha' : 'fichas'}
+                        </p>
+                        <ul className="bg-white border border-line rounded-lg divide-y divide-line">
+                            {filteredSheets.map((sheet) => (
+                                <li key={sheet.id}>
+                                    <a
+                                        href={sheet.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="group flex items-center gap-4 px-5 py-4 hover:bg-paper transition-colors"
+                                    >
+                                        <FileText size={20} strokeWidth={1.75} className="text-brand-leaf flex-shrink-0" aria-hidden="true" />
+                                        <span className="flex-1 min-w-0">
+                                            <span className="block font-semibold text-ink truncate">{sheet.name}</span>
+                                            <span className="block text-sm text-warm-gray tabular">Actualizado: {sheet.date}</span>
+                                        </span>
+                                        <span className="hidden sm:inline text-sm font-semibold text-brand-dark group-hover:text-ink">
+                                            Ver Ficha Técnica
+                                        </span>
+                                        <ArrowUpRight size={18} className="text-brand-dark group-hover:text-ink transition-transform duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5 flex-shrink-0" aria-hidden="true" />
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </>
+                )}
+
+                {!isLoading && loadError && (
+                    <div className="py-16 px-6 border border-line rounded-lg bg-white text-center" role="alert">
+                        <AlertCircle size={32} strokeWidth={1.5} className="mx-auto mb-4 text-brand-dark" aria-hidden="true" />
+                        <h2 className="font-display text-xl font-bold text-ink mb-2">No hemos podido cargar las fichas</h2>
+                        <p className="text-warm-gray max-w-md mx-auto mb-6">
+                            Ha fallado la conexión con el servidor de documentos. Vuelve a intentarlo en unos segundos.
+                            Si el problema continúa, escríbenos a{' '}
+                            <a href="mailto:info.agromayen@gmail.com" className="text-brand-dark underline hover:text-ink">info.agromayen@gmail.com</a>{' '}
+                            y te enviamos la ficha que necesites.
+                        </p>
+                        <button
+                            type="button"
+                            onClick={fetchSheets}
+                            className="inline-flex items-center gap-2 bg-ink text-white px-6 py-3 rounded-md font-semibold hover:bg-brand-forest transition-colors"
+                        >
+                            <RotateCw size={16} aria-hidden="true" />
+                            Reintentar
+                        </button>
                     </div>
                 )}
 
-                {/* Grid of Sheets */}
-                {!isLoading && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <AnimatePresence>
-                            {filteredSheets.map((sheet, index) => (
-                                <motion.div
-                                    key={sheet.id}
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0 }}
-                                    transition={{ duration: 0.2 }}
-                                    layout
-                                    className="bg-white rounded-2xl p-6 shadow-sm border border-stone-200/80 hover:shadow-md transition-shadow group relative overflow-hidden"
-                                >
-                                    <div className="absolute top-0 left-0 w-1.5 h-full bg-brand-leaf group-hover:bg-brand-dark transition-colors" />
- 
-                                    <div className="flex justify-between items-start mb-4 pl-3">
-                                        <div className="p-3 bg-slate-50 border border-stone-200/60 rounded-xl text-brand-dark group-hover:bg-brand-dark group-hover:text-white transition-colors">
-                                            <FileText size={24} />
-                                        </div>
-                                    </div>
- 
-                                    <div className="pl-3">
-                                        <h3 className="text-xl font-bold text-brand-dark mb-2 line-clamp-2 min-h-[3rem] tracking-tight">{sheet.name}</h3>
-                                        <p className="text-xs text-warm-gray mb-6">Actualizado: {sheet.date}</p>
- 
-                                        <a
-                                            href={sheet.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-2 text-brand-leaf hover:text-brand-dark font-bold transition-all"
-                                        >
-                                            Ver Ficha Técnica <ExternalLink size={14} />
-                                        </a>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </AnimatePresence>
+                {!isLoading && !loadError && sheets.length === 0 && (
+                    <div className="py-16 px-6 border border-line rounded-lg bg-white text-center">
+                        <FileText size={32} strokeWidth={1.5} className="mx-auto mb-4 text-warm-gray" aria-hidden="true" />
+                        <h2 className="font-display text-xl font-bold text-ink mb-2">Todavía no hay fichas publicadas</h2>
+                        <p className="text-warm-gray max-w-md mx-auto">
+                            Si necesitas la ficha de un producto, escríbenos a{' '}
+                            <a href="mailto:info.agromayen@gmail.com" className="text-brand-dark underline hover:text-ink">info.agromayen@gmail.com</a>{' '}
+                            o llámanos al{' '}
+                            <a href="tel:+34673263990" className="text-brand-dark underline hover:text-ink whitespace-nowrap">+34 673 26 39 90</a>.
+                        </p>
+                    </div>
+                )}
 
-                        {filteredSheets.length === 0 && (
-                            <div className="col-span-full text-center py-20 bg-white/50 backdrop-blur-sm rounded-3xl border border-slate-100 shadow-sm">
-                                <Search size={48} className="mx-auto mb-4 text-slate-300" />
-                                <h3 className="text-xl font-bold text-slate-700 mb-2">No se han encontrado resultados</h3>
-                                <p className="text-slate-500 max-w-sm mx-auto">
-                                    No hemos podido encontrar ninguna ficha que coincida con "{searchTerm}".
-                                    Intenta con otros términos o revisa la ortografía.
-                                </p>
-                            </div>
-                        )}
+                {!isLoading && !loadError && sheets.length > 0 && filteredSheets.length === 0 && (
+                    <div className="py-16 px-6 border border-dashed border-line rounded-lg bg-white text-center">
+                        <Search size={32} strokeWidth={1.5} className="mx-auto mb-4 text-warm-gray" aria-hidden="true" />
+                        <h2 className="font-display text-xl font-bold text-ink mb-2">No se han encontrado resultados</h2>
+                        <p className="text-warm-gray max-w-sm mx-auto mb-6">
+                            No hemos podido encontrar ninguna ficha que coincida con «{debouncedSearchTerm.trim()}».
+                            Intenta con otros términos o revisa la ortografía.
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => { setSearchTerm(''); setDebouncedSearchTerm(''); }}
+                            className="font-semibold text-brand-dark underline underline-offset-[6px] hover:text-ink"
+                        >
+                            Ver todas las fichas
+                        </button>
                     </div>
                 )}
             </div>

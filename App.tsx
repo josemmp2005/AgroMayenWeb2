@@ -5,12 +5,35 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Loader from './components/Loader';
 
 // Lazy load pages for performance (Code Splitting)
-const Home = lazy(() => import('./pages/Home'));
-const Privacy = lazy(() => import('./pages/Privacy'));
-const Cookies = lazy(() => import('./pages/Cookies'));
-const LegalNotice = lazy(() => import('./pages/LegalNotice'));
-const TechnicalSheets = lazy(() => import('./pages/TechnicalSheets'));
-const NotFound = lazy(() => import('./pages/NotFound'));
+const importers = {
+  home: () => import('./pages/Home'),
+  privacy: () => import('./pages/Privacy'),
+  cookies: () => import('./pages/Cookies'),
+  legal: () => import('./pages/LegalNotice'),
+  sheets: () => import('./pages/TechnicalSheets'),
+  notFound: () => import('./pages/NotFound'),
+};
+
+const Home = lazy(importers.home);
+const Privacy = lazy(importers.privacy);
+const Cookies = lazy(importers.cookies);
+const LegalNotice = lazy(importers.legal);
+const TechnicalSheets = lazy(importers.sheets);
+const NotFound = lazy(importers.notFound);
+
+// Código de la página por la que entra el visitante: se descarga durante el
+// loader para que, al retirarse, la página ya esté pintada debajo
+const importerForPath = (pathname: string) => {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  switch (path) {
+    case '/': return importers.home;
+    case '/privacidad': return importers.privacy;
+    case '/cookies': return importers.cookies;
+    case '/aviso-legal': return importers.legal;
+    case '/fichas-seguridad': return importers.sheets;
+    default: return importers.notFound;
+  }
+};
 
 const App: React.FC = () => {
   const [loading, setLoading] = useState(true);
@@ -19,6 +42,14 @@ const App: React.FC = () => {
     let videoLoaded = false;
     let criticalImagesLoaded = false;
     let minTimeElapsed = false;
+    let pageLoaded = false;
+
+    importerForPath(window.location.pathname)()
+      .catch(() => undefined) // si falla, Suspense lo gestionará al renderizar
+      .then(() => {
+        pageLoaded = true;
+        checkAllLoaded();
+      });
 
     // Tiempo mínimo para mostrar el loader (1s)
     const minTimer = setTimeout(() => {
@@ -67,7 +98,7 @@ const App: React.FC = () => {
     });
 
     function checkAllLoaded() {
-      if (videoLoaded && criticalImagesLoaded && minTimeElapsed) {
+      if (videoLoaded && criticalImagesLoaded && minTimeElapsed && pageLoaded) {
         setTimeout(() => {
           setLoading(false);
         }, 200);
@@ -80,6 +111,16 @@ const App: React.FC = () => {
     };
   }, []);
 
+  // Con la web ya visible, descarga en segundo plano el resto de páginas para
+  // que la navegación sea inmediata (si alguna no ha llegado, sale el loader)
+  useEffect(() => {
+    if (loading) return;
+    const timer = setTimeout(() => {
+      Object.values(importers).forEach((load) => load().catch(() => undefined));
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [loading]);
+
   return (
     <>
       <AnimatePresence mode="wait">
@@ -88,7 +129,7 @@ const App: React.FC = () => {
 
       {!loading && (
         <Router>
-          <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
+          <Suspense fallback={<Loader />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/privacidad" element={<Privacy />} />

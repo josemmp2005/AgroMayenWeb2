@@ -4,14 +4,92 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/webp" href="/imgs/agro_logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AgroMayen — Soluciones Fitosanitarias</title>
-    <meta name="description" content="Expertos en soluciones fitosanitarias para la agricultura moderna. Asesoramiento, productos y servicio de calidad." />
-    
+    <title>AgroMayen · Productos fitosanitarios y asesoramiento agrícola en Palma del Río</title>
+    <meta name="description" content="Agroquímicos Mayen: venta de productos fitosanitarios, asesoramiento técnico, gestión integrada de plagas y nutrición vegetal en Palma del Río (Córdoba). Más de 15 años al servicio del agricultor." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://agromayen.com/" />
+    <meta name="theme-color" content="#1f2a0b" />
+    <link rel="apple-touch-icon" href="/imgs/agro_logo.png" />
+
+    <!-- Localización -->
+    <meta name="geo.region" content="ES-CO" />
+    <meta name="geo.placename" content="Palma del Río, Córdoba" />
+
+    <!-- Open Graph / redes sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AgroMayen" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://agromayen.com/" />
+    <meta property="og:title" content="AgroMayen · Productos fitosanitarios y asesoramiento agrícola en Palma del Río" />
+    <meta property="og:description" content="Venta de productos fitosanitarios, asesoramiento técnico, gestión integrada de plagas y nutrición vegetal en Palma del Río (Córdoba)." />
+    <meta property="og:image" content="https://agromayen.com/imgs/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Naranjas en el árbol, cultivo de cítricos" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AgroMayen · Productos fitosanitarios y asesoramiento agrícola en Palma del Río" />
+    <meta name="twitter:description" content="Venta de productos fitosanitarios, asesoramiento técnico, gestión integrada de plagas y nutrición vegetal en Palma del Río (Córdoba)." />
+    <meta name="twitter:image" content="https://agromayen.com/imgs/og-image.jpg" />
+
+    <!-- Datos estructurados: negocio local -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://agromayen.com/#negocio",
+          "name": "AgroMayen",
+          "legalName": "Agroquímicos Mayen S.L.",
+          "alternateName": "Agroquímicos Mayen",
+          "description": "Venta de productos fitosanitarios, asesoramiento técnico personalizado, gestión integrada de plagas y nutrición vegetal para agricultores.",
+          "url": "https://agromayen.com/",
+          "logo": "https://agromayen.com/imgs/agro_logo.png",
+          "image": "https://agromayen.com/imgs/og-image.jpg",
+          "telephone": "+34673263990",
+          "email": "info.agromayen@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Pol. Garrotal C/ F-Mandarina Nº 3-A",
+            "postalCode": "14700",
+            "addressLocality": "Palma del Río",
+            "addressRegion": "Córdoba",
+            "addressCountry": "ES"
+          },
+          "hasMap": "https://www.google.com/maps/search/?api=1&query=Agroquimicos+Mayen+Palma+del+Rio",
+          "areaServed": [
+            { "@type": "City", "name": "Palma del Río" },
+            { "@type": "AdministrativeArea", "name": "Provincia de Córdoba" }
+          ],
+          "knowsAbout": ["Productos fitosanitarios", "Sanidad vegetal", "Gestión integrada de plagas", "Nutrición vegetal", "Cultivo de cítricos"],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Servicios agrícolas",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Asesoramiento técnico personalizado" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Venta de productos fitosanitarios" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gestión integrada de plagas (GIP)" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Nutrición vegetal avanzada" } }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://agromayen.com/#web",
+          "url": "https://agromayen.com/",
+          "name": "AgroMayen",
+          "inLanguage": "es-ES",
+          "publisher": { "@id": "https://agromayen.com/#negocio" }
+        }
+      ]
+    }
+    </script>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Comfortaa:wght@700&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..500&display=swap" rel="stylesheet">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -19,17 +97,26 @@
         theme: {
           extend: {
             colors: {
+              'ink': '#1f2a0b',
               'brand-dark': '#4b5d1c',
               'brand-lime': '#a5ef00',
               'brand-forest': '#3a4a16',
-              'brand-leaf': '#7cb518',
-              'cream': '#f8f7f2',
-              'warm-gray': '#6b6b60'
+              'brand-leaf': '#5f8a12',
+              'paper': '#f2f4ee',
+              'cream': '#f2f4ee',
+              'line': '#d9ddd0',
+              'warm-gray': '#555c4a',
+              'sage': '#d6e0bd'
             },
             fontFamily: {
-              outfit: ['Outfit', 'sans-serif'],
-              dm: ['DM Sans', 'sans-serif'],
+              display: ['Archivo', 'sans-serif'],
+              sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
+              outfit: ['Archivo', 'sans-serif'],
+              dm: ['"Hanken Grotesk"', 'sans-serif'],
               comfortaa: ['Comfortaa', 'cursive'],
+            },
+            transitionTimingFunction: {
+              'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)'
             }
           }
         }
@@ -38,61 +125,75 @@
 
     <style>
       body {
-        font-family: 'DM Sans', sans-serif;
-        background-color: #f8f7f2;
-        color: #4b5d1c;
+        font-family: 'Hanken Grotesk', system-ui, sans-serif;
+        background-color: #ffffff;
+        color: #1f2a0b;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
-      h1, h2, h3, h4, h5, h6 {
-        font-family: 'Outfit', sans-serif;
+      h1, h2, h3, h4, h5, h6, .font-display {
+        font-family: 'Archivo', sans-serif;
+        font-stretch: 85%;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
       }
+      p, dd, li { text-wrap: pretty; }
       .font-comfortaa {
         font-family: 'Comfortaa', cursive;
       }
-      
-      /* Premium Container Styles */
-      .card-light {
-        background-color: #ffffff;
-        border: 1px solid #e5e5e0;
-        box-shadow: 0 4px 20px -2px rgba(75, 93, 28, 0.05);
-      }
-      .card-dark {
-        background-color: #3a4a16;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-      
-      /* Subtle text utilities */
-      .gradient-text {
-        background: linear-gradient(135deg, #7cb518, #4b5d1c);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        color: transparent;
+      .tabular { font-variant-numeric: tabular-nums; }
+
+      a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+
+      /* Focus */
+      :focus-visible {
+        outline: 2px solid #5f8a12;
+        outline-offset: 3px;
+        border-radius: 4px;
       }
 
       /* Scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #f8f7f2; 
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #4b5d1c; 
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #3a4a16; 
-      }
+      html { scrollbar-color: #3a4a16 #f2f4ee; }
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: #f2f4ee; }
+      ::-webkit-scrollbar-thumb { background: #3a4a16; border: 2px solid #f2f4ee; border-radius: 6px; }
+      ::-webkit-scrollbar-thumb:hover { background: #1f2a0b; }
 
-      /* Selection */
-      ::selection {
-        background-color: #a5ef00;
-        color: #4b5d1c;
+      /* Selection & caret */
+      ::selection { background-color: #a5ef00; color: #1f2a0b; }
+      input, textarea { caret-color: #4b5d1c; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
       }
     </style>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Contenido básico para buscadores y asistentes que no ejecutan JavaScript -->
+    <noscript>
+      <main style="font-family:system-ui,sans-serif;max-width:46rem;margin:3rem auto;padding:0 1.5rem;color:#1f2a0b">
+        <h1>AgroMayen · Soluciones fitosanitarias en Palma del Río</h1>
+        <p>Agroquímicos Mayen S.L. ofrece asesoramiento técnico personalizado y distribución de productos fitosanitarios de máxima calidad. Más de 15 años al servicio del agricultor.</p>
+        <h2>Servicios</h2>
+        <ul>
+          <li>Asesoramiento técnico personalizado</li>
+          <li>Venta de productos fitosanitarios</li>
+          <li>Gestión integrada de plagas (GIP)</li>
+          <li>Nutrición vegetal avanzada</li>
+        </ul>
+        <h2>Contacto</h2>
+        <p>Teléfono: <a href="tel:+34673263990">+34 673 26 39 90</a><br>
+        Email: <a href="mailto:info.agromayen@gmail.com">info.agromayen@gmail.com</a><br>
+        Dirección: Pol. Garrotal C/ F-Mandarina Nº 3-A, 14700 Palma del Río, Córdoba</p>
+        <p><a href="/fichas-seguridad">Fichas de seguridad</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · <a href="/aviso-legal">Aviso legal</a></p>
+      </main>
+    </noscript>
     <script type="module" src="/index.tsx"></script>
   </body>
 </html>
