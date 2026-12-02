@@ -1,87 +1,78 @@
 import React from 'react';
-import { motion, useInView } from 'framer-motion';
 import { Phone, Mail, MapPin } from 'lucide-react';
 
+// El embed anterior apuntaba a unas coordenadas de Valencia. Se busca por la
+// dirección real para que el pin caiga en Palma del Río.
+const MAP_ADDRESS = 'Agromayen, Pol. Garrotal C/ F-Mandarina 3-A, 14700 Palma del Río, Córdoba';
+const MAP_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(MAP_ADDRESS)}&z=16&hl=es&output=embed`;
+
 const Contact: React.FC = () => {
-  const ref = React.useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const items = [
+    {
+      icon: Phone,
+      label: 'Teléfono',
+      value: '+34 673 26 39 90',
+      href: 'tel:+34673263990'
+    },
+    {
+      icon: Mail,
+      label: 'Email de contacto',
+      value: 'info.agromayen@gmail.com',
+      href: 'mailto:info.agromayen@gmail.com'
+    },
+    {
+      icon: MapPin,
+      label: 'Dirección',
+      value: 'Pol. Garrotal C/ F-Mandarina N° 3-A, 14700 Palma del Río, Córdoba',
+      href: undefined
+    }
+  ];
 
   return (
-    <section id="contacto" className="bg-white py-24 border-b border-stone-200/50">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <p className="text-brand-leaf uppercase tracking-widest text-xs font-bold mb-3">
-            Atención Directa
-          </p>
-          <h2 className="text-4xl lg:text-5xl font-bold text-brand-dark tracking-tight">
+    <section id="contacto" className="bg-white py-24 lg:py-32 scroll-mt-16">
+      <div className="max-w-7xl mx-auto px-6 grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <h2 className="font-display font-bold text-4xl lg:text-[3.5rem] leading-[1.02] text-ink mb-5">
             Contacta con nuestro equipo
           </h2>
-          <p className="text-warm-gray mt-4 max-w-xl mx-auto text-lg font-dm">
+          <p className="text-lg text-warm-gray leading-relaxed mb-10 max-w-[48ch]">
             Estamos a tu disposición para asesorarte sobre cualquier tratamiento o producto fitosanitario.
           </p>
+
+          <dl className="divide-y divide-line border-y border-line">
+            {items.map(({ icon: Icon, label, value, href }) => (
+              <div key={label} className="flex gap-4 py-5">
+                <Icon size={20} strokeWidth={1.75} className="text-brand-leaf mt-0.5 flex-shrink-0" aria-hidden="true" />
+                <div>
+                  <dt className="text-sm text-warm-gray mb-1">{label}</dt>
+                  <dd className="text-lg font-medium text-ink leading-snug">
+                    {href ? (
+                      <a href={href} className="hover:text-brand-dark underline decoration-transparent hover:decoration-current transition-colors">
+                        {value}
+                      </a>
+                    ) : (
+                      value
+                    )}
+                  </dd>
+                </div>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div className="flex flex-col gap-12" ref={ref}>
-          <motion.div
-            className="w-full"
-            initial={{ opacity: 0, y: 15 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="flex items-start gap-4 p-6 bg-white border border-stone-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 bg-stone-100 text-brand-dark rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand-dark group-hover:text-white transition-colors duration-300 border border-stone-200/40">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div className="flex flex-col pt-0.5">
-                  <span className="font-bold text-brand-dark text-sm tracking-tight mb-1">Teléfono</span>
-                  <span className="text-warm-gray text-sm font-dm font-medium">+34 673 26 39 90</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 p-6 bg-white border border-stone-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 bg-stone-100 text-brand-dark rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand-dark group-hover:text-white transition-colors duration-300 border border-stone-200/40">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div className="flex flex-col pt-0.5">
-                  <span className="font-bold text-brand-dark text-sm tracking-tight mb-1">Email de contacto</span>
-                  <span className="text-warm-gray text-sm font-dm font-medium">info.agromayen@gmail.com</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 p-6 bg-white border border-stone-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all group">
-                <div className="w-12 h-12 bg-stone-100 text-brand-dark rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand-dark group-hover:text-white transition-colors duration-300 border border-stone-200/40">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div className="flex flex-col pt-0.5">
-                  <span className="font-bold text-brand-dark text-sm tracking-tight mb-1">Dirección</span>
-                  <span className="text-warm-gray text-sm font-dm font-medium leading-relaxed">
-                    Pol. Garrotal C/ F-Mandarina N° 3-A, 14700 Palma del Río, Córdoba
-                  </span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        <motion.div
-          className="mt-16 rounded-3xl overflow-hidden shadow-xl"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
+        <div className="lg:col-span-7 min-h-[360px] lg:min-h-[520px] rounded-lg overflow-hidden bg-paper">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1538.5604100414988!2d-0.5694723145889753!3d39.533221975765034!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6045330e2f9d51%3A0xe54e565ed67bb015!2sAgromayen!5e0!3m2!1ses!2ses!4v1738150493630!5m2!1ses!2ses"
+            src={MAP_EMBED_URL}
             width="100%"
-            height="400"
+            height="100%"
             style={{ border: 0 }}
             allowFullScreen={false}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="w-full"
+            className="w-full h-full min-h-[360px] lg:min-h-[520px]"
             title="Ubicación AgroMayen"
           ></iframe>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

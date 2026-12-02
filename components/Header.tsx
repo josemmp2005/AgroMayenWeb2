@@ -9,13 +9,22 @@ const Header: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  // Fuera de la home no hay vídeo detrás: la cabecera va siempre sólida
+  const solid = scrolled || location.pathname !== '/';
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileMenuOpen]);
 
   const handleNavClick = (sectionId: string) => {
     setMobileMenuOpen(false);
@@ -38,124 +47,131 @@ const Header: React.FC = () => {
     { label: 'Contacto', id: 'contacto' }
   ];
 
+  const linkTone = solid
+    ? 'text-ink/80 hover:text-ink'
+    : 'text-white/85 hover:text-white';
+
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-white border-b border-stone-200/60 py-4 px-6 md:px-12 shadow-sm'
-            : 'bg-transparent py-6 px-6 md:px-12'
+        className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,padding] duration-300 ease-out-expo ${
+          solid
+            ? 'bg-white/95 shadow-[0_1px_0_#d9ddd0] py-3'
+            : 'bg-transparent py-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          {/* Logo */}
-          <div
-            className="flex items-center gap-3 cursor-pointer group"
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center gap-6">
+          <button
+            type="button"
+            className="flex items-center gap-2.5"
             onClick={() => handleNavClick('inicio')}
+            aria-label="AgroMayen, ir al inicio"
           >
-            <img 
-              src="/imgs/agro_logo.webp" 
-              alt="AgroMayen" 
-              className="h-9 w-9 object-contain group-hover:scale-105 transition-transform duration-300"
+            <img
+              src="/imgs/agro_logo.webp"
+              alt=""
+              className="h-9 w-9 object-contain"
             />
-            <span className={`font-comfortaa font-bold text-xl transition-colors duration-300 ${scrolled ? 'text-brand-dark' : 'text-white'}`}>
+            <span className={`font-comfortaa font-bold text-xl transition-colors duration-300 ${solid ? 'text-ink' : 'text-white'}`}>
               AgroMayen
             </span>
-          </div>
+          </button>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Principal">
             {navLinks.map((link) => (
               <button
                 key={link.id}
+                type="button"
                 onClick={() => handleNavClick(link.id)}
-                className={`relative font-semibold text-sm tracking-wide transition-colors duration-300 group ${
-                  scrolled ? 'text-brand-dark hover:text-brand-leaf' : 'text-white/90 hover:text-brand-lime'
-                }`}
+                className={`px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 ${linkTone}`}
               >
                 {link.label}
-                <span className={`absolute -bottom-1 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${scrolled ? 'bg-brand-dark' : 'bg-brand-lime'}`}></span>
               </button>
             ))}
             <Link
               to="/fichas-seguridad"
-              className={`relative font-semibold text-sm tracking-wide transition-colors duration-300 group ${
-                scrolled ? 'text-brand-dark hover:text-brand-leaf' : 'text-white/90 hover:text-brand-lime'
-              }`}
+              className={`px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 ${linkTone}`}
             >
               Fichas de Seguridad
             </Link>
           </nav>
 
-          {/* Desktop CTA */}
-          <div className="hidden lg:block">
-            <button
-              onClick={() => handleNavClick('contacto')}
-              className={`px-5 py-2.5 rounded-lg font-bold text-sm transition-all duration-300 ${
-                scrolled
-                  ? 'bg-brand-dark text-white hover:bg-brand-forest'
-                  : 'bg-brand-lime text-brand-dark hover:bg-white hover:text-brand-dark'
-              }`}
-            >
-              Contactar
-            </button>
-          </div>
-
-          {/* Mobile Menu Toggle */}
           <button
-            className={`lg:hidden p-2 transition-colors ${scrolled ? 'text-brand-dark' : 'text-brand-lime'}`}
+            type="button"
+            onClick={() => handleNavClick('contacto')}
+            className={`hidden lg:inline-flex px-5 py-2.5 rounded-md font-semibold text-[15px] transition-colors duration-200 ${
+              solid
+                ? 'bg-ink text-white hover:bg-brand-forest'
+                : 'bg-brand-lime text-ink hover:bg-white'
+            }`}
+          >
+            Contactar
+          </button>
+
+          <button
+            type="button"
+            className={`lg:hidden -mr-2 p-2 transition-colors ${solid ? 'text-ink' : 'text-white'}`}
             onClick={() => setMobileMenuOpen(true)}
+            aria-label="Abrir menú"
+            aria-expanded={mobileMenuOpen}
           >
             <Menu size={26} />
           </button>
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            className="fixed inset-0 z-[60] bg-brand-forest/95 backdrop-blur-xl flex flex-col justify-center items-center"
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'tween', duration: 0.3 }}
+            className="fixed inset-0 z-[60] bg-ink flex flex-col"
+            initial={{ clipPath: 'inset(0 0 100% 0)' }}
+            animate={{ clipPath: 'inset(0 0 0% 0)' }}
+            exit={{ clipPath: 'inset(0 0 100% 0)' }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menú"
           >
-            <button
-              className="absolute top-8 right-8 text-white hover:text-brand-lime transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <X size={32} />
-            </button>
-            
-            <div className="flex flex-col gap-8 text-center">
-              {navLinks.map((link, i) => (
-                <motion.button
-                  key={link.id}
-                  onClick={() => handleNavClick(link.id)}
-                  className="text-white text-2xl font-semibold hover:text-brand-lime transition-colors relative flex items-center justify-center group"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.1 }}
-                >
-                  <span className="absolute -left-6 w-2 h-2 rounded-full bg-brand-lime opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                  {link.label}
-                </motion.button>
-              ))}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 + navLinks.length * 0.1 }}
+            <div className="flex justify-between items-center px-6 py-5">
+              <span className="font-comfortaa font-bold text-xl text-white">AgroMayen</span>
+              <button
+                type="button"
+                className="-mr-2 p-2 text-white hover:text-brand-lime transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Cerrar menú"
               >
-                <Link
-                  to="/fichas-seguridad"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-white text-2xl font-semibold hover:text-brand-lime transition-colors relative flex items-center justify-center group"
+                <X size={28} />
+              </button>
+            </div>
+
+            <nav className="flex-1 flex flex-col justify-center px-6 gap-1" aria-label="Móvil">
+              {navLinks.map((link) => (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => handleNavClick(link.id)}
+                  className="text-left font-display text-4xl font-bold text-white py-3 border-b border-white/10 hover:text-brand-lime transition-colors"
                 >
-                  <span className="absolute -left-6 w-2 h-2 rounded-full bg-brand-lime opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                  Fichas de Seguridad
-                </Link>
-              </motion.div>
+                  {link.label}
+                </button>
+              ))}
+              <Link
+                to="/fichas-seguridad"
+                onClick={() => setMobileMenuOpen(false)}
+                className="font-display text-4xl font-bold text-white py-3 border-b border-white/10 hover:text-brand-lime transition-colors"
+              >
+                Fichas de Seguridad
+              </Link>
+            </nav>
+
+            <div className="px-6 pb-10">
+              <button
+                type="button"
+                onClick={() => handleNavClick('contacto')}
+                className="w-full bg-brand-lime text-ink py-4 rounded-md font-semibold text-lg"
+              >
+                Contactar
+              </button>
             </div>
           </motion.div>
         )}
